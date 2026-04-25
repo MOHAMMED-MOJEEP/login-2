@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول / إنشاء حساب | واجهة مميزة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- خلفية حيوية وعصرية -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+
+    <div class="container" id="container">
+        
+        <!-- نموذج إنشاء حساب -->
+        <div class="form-box register-box">
+            <form id="registerForm" novalidate>
+                <h2>إنشاء حساب جديد </h2>
+                <p>انضم إلينا وابدأ رحلتك التفاعلية الآن!</p>
+                
+                <div class="input-group">
+                    <input type="text" id="regName" placeholder="الاسم الكامل" required>
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <span class="error-text">يرجى إدخال اسم صحيح (حرفين على الأقل)</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="regEmail" placeholder="البريد الإلكتروني" required>
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <span class="error-text">يرجى إدخال بريد إلكتروني صحيح</span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="regPassword" class="password-field" placeholder="كلمة المرور" required>
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <i class="fa-solid fa-eye-slash toggle-password" title="عرض/إخفاء كلمة المرور"></i>
+                    <span class="error-text">يجب أن تحتوي على 8 أحرف على الأقل</span>
+                </div>
+                
+                <button type="submit" class="btn" id="regBtn">
+                    <span>تأكيد وإنشاء حساب</span>
+                    <div class="loader"></div>
+                </button>
+                <p class="mobile-toggle">لديك حساب بالفعل؟ <a href="#" id="mobileSignIn">تسجيل الدخول</a></p>
+            </form>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div class="form-box login-box">
+            <form id="loginForm" novalidate>
+                <h2>مرحباً بعودتك! 👋</h2>
+                <p>سجل دخولك للوصول إلى لوحة التحكم الخاصة بك.</p>
+                
+                <div class="input-group">
+                    <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <span class="error-text">يرجى إدخال بريد إلكتروني صحيح</span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="loginPassword" class="password-field" placeholder="كلمة المرور" required>
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <i class="fa-solid fa-eye-slash toggle-password" title="عرض/إخفاء كلمة المرور"></i>
+                    <span class="error-text">يرجى إدخال كلمة المرور</span>
+                </div>
+                
+                <a href="#" class="forgot-pass">هل نسيت كلمة المرور؟</a>
+                
+                <button type="submit" class="btn" id="loginBtn">
+                    <span>تسجيل الدخول</span>
+                    <div class="loader"></div>
+                </button>
+                <p class="mobile-toggle">ليس لديك حساب؟ <a href="#" id="mobileSignUp">إنشاء حساب</a></p>
+            </form>
+        </div>
+
+        <!-- الطبقة الزجاجية المتحركة (الابتكار) -->
+        <div class="overlay-panel">
+            <!-- محتوى إنشاء حساب -->
+            <div class="overlay-content overlay-register">
+                <h2>جديد معنا؟ </h2>
+                <p>انضم إلينا الآن وكن جزءًا من عائلتنا لتستمتع بجميع الميزات المذهلة التي نُقدمها بضغطة زر وتجربة استثنائية.</p>
+                <button class="btn btn-outline" id="signUpTrigger">إنشاء حساب جديد</button>
+            </div>
+            
+            <!-- محتوى تسجيل الدخول -->
+            <div class="overlay-content overlay-login">
+                <h2>لديك حساب؟ 🔑</h2>
+                <p>إذا كنت تملك حساباً بالفعل، سجل دخولك الآن وتابع من حيث توقفت، نحن بانتظارك!</p>
+                <button class="btn btn-outline" id="signInTrigger">تسجيل الدخول</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

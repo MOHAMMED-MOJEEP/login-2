@@ -1,0 +1,487 @@
+/* استيراد خط تجوال للأناقة */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: #0d1117;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    color: #fff;
+    direction: rtl; /* الدعم الكامل للغة العربية */
+}
+
+/* --- الخلفيات المتحركة (نقطة الابتكار والإبداع) --- */
+.bg-shape {
+    position: absolute;
+    filter: blur(140px);
+    z-index: -1;
+    animation: move 12s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bg-shape-1 {
+    width: 450px;
+    height: 450px;
+    background: #6c5ce7;
+    top: -100px;
+    right: -100px; 
+    border-radius: 50%;
+}
+
+.bg-shape-2 {
+    width: 350px;
+    height: 350px;
+    background: #00cec9;
+    bottom: -150px;
+    left: -100px;
+    border-radius: 50%;
+    animation-delay: -5s;
+}
+
+.bg-shape-3 {
+    width: 400px;
+    height: 400px;
+    background: #e84393;
+    bottom: 20%;
+    right: 30%;
+    border-radius: 50%;
+    animation-duration: 20s;
+    opacity: 0.6;
+}
+
+@keyframes move {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-100px, -80px) scale(1.2); }
+}
+
+/* --- الحاوية الرئيسية باستخدام الزجاج المتجمد Glassmorphism --- */
+.container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    width: 950px;
+    max-width: 95%;
+    min-height: 600px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    margin: 20px;
+}
+
+/* إعدادات النماذج */
+.form-box {
+    width: 50%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.6s ease-in-out;
+    position: absolute;
+    height: 100%;
+    top: 0;
+}
+
+.form-box form {
+    width: 100%;
+}
+
+/* نموذج تسجيل الدخول (يعرض أولاً) */
+.form-box.login-box {
+    right: 0;
+    opacity: 1;
+    z-index: 2;
+    transform: translateX(0);
+}
+
+/* نموذج التسجيل (مخفي ومُزاح) */
+.form-box.register-box {
+    left: 0;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    transform: translateX(-150px);
+}
+
+/* حركات التبديل */
+.container.active .login-box {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(150px);
+}
+
+.container.active .register-box {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* --- الطبقة العائمة Sliding Panel --- */
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
+    backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10;
+}
+
+/* إضافات زينة هندسية داخل الـ Overlay */
+.overlay-panel::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px dashed rgba(255,255,255,0.2);
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+    animation: rotate 15s infinite linear;
+    pointer-events: none;
+}
+.overlay-panel::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(108, 92, 231, 0.1);
+    border-radius: 30%;
+    bottom: 20px;
+    left: -20px;
+    animation: pulse 4s infinite alternate;
+    pointer-events: none;
+}
+
+/* تأثير الانزياح (Slide) للـ Overlay */
+.container.active .overlay-panel {
+    transform: translateX(100%);
+    border-right: none;
+    border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+.overlay-content {
+    transition: all 0.5s ease-in-out;
+    position: absolute;
+    width: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 11;
+}
+
+/* محتوى الطبقة */
+.overlay-login {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    pointer-events: none;
+}
+
+.container.active .overlay-login {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.overlay-register {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.container.active .overlay-register {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.9);
+    pointer-events: none;
+}
+
+/* --- النصوص والخطوط --- */
+h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    letter-spacing: -0.5px;
+}
+
+p {
+    font-size: 15px;
+    margin-bottom: 30px;
+    color: #cbd5e1;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* --- حقول الإدخال المدعومة بالرموز التعبيرية --- */
+.input-group {
+    position: relative;
+    margin-bottom: 26px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 45px 16px 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.input-group input.password-field {
+    padding-left: 45px; /* لمساحة أيقونة إظهار كلمة المرور */
+}
+
+.input-group input:focus {
+    border-color: #6c5ce7;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.3), inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* أيقونة الإدخال الثابتة */
+.input-group i.input-icon {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    color: #888;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.input-group input:focus ~ i.input-icon {
+    color: #a29bfe;
+}
+
+/* أيقونة التبديل لإظهار كلمة المرور */
+.toggle-password {
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    color: #888;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.toggle-password:hover {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* --- التحقق من الصحة (Validation) --- */
+.error-text {
+    position: absolute;
+    bottom: -22px;
+    right: 6px;
+    color: #ff7675;
+    font-size: 12px;
+    font-weight: 500;
+    display: none;
+}
+
+/* حالة الخطأ */
+.input-group.error input {
+    border-color: #ff7675;
+    background: rgba(255, 118, 117, 0.05);
+}
+.input-group.error i.input-icon { color: #ff7675; }
+.input-group.error .error-text {
+    display: block;
+    animation: shake 0.4s ease-in-out;
+}
+
+/* حالة النجاح */
+.input-group.success input {
+    border-color: #00b894;
+    background: rgba(0, 184, 148, 0.05);
+}
+.input-group.success i.input-icon { color: #00b894; }
+
+/* رابط نسيان كلمة المرور */
+.forgot-pass {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    color: #a29bfe;
+    text-decoration: none;
+    margin-top: -12px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+.forgot-pass:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* --- الأزرار التفاعلية --- */
+.btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #6c5ce7, #8e44ad);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(108, 92, 231, 0.6);
+    background: linear-gradient(135deg, #7b6ce7, #9b59b6);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 14px 35px;
+    width: auto;
+    min-width: 170px;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: #0d1117;
+    box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+}
+
+/* مؤشر التحميل (Loader) داخل الزر */
+.btn .loader {
+    display: none;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top: 3px solid #fff;
+    width: 22px;
+    height: 22px;
+    animation: spin 1s linear infinite;
+}
+
+.btn.loading span { display: none; }
+.btn.loading .loader { display: block; }
+
+/* أزرار التبديل للموبايل */
+.mobile-toggle {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.mobile-toggle a {
+    color: #a29bfe;
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: 5px;
+    transition: 0.3s;
+}
+
+.mobile-toggle a:hover {
+    color: #fff;
+}
+
+/* --- الحركات (Keyframes) --- */
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+@keyframes rotate { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(6px); }
+    50% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* --- التجاوب مع الجوال (Responsive Design) --- */
+@media (max-width: 768px) {
+    .container {
+        min-height: auto;
+        padding: 30px 20px;
+        flex-direction: column;
+        width: 100%;
+        margin: 15px;
+        border-radius: 25px;
+    }
+    
+    .form-box {
+        width: 100%;
+        position: relative;
+        padding: 20px 10px;
+        height: auto;
+        transition: opacity 0.4s ease;
+    }
+    
+    .form-box.register-box {
+        display: none;
+        transform: none;
+        opacity: 0;
+    }
+    
+    .form-box.login-box {
+        transform: none;
+        opacity: 1;
+    }
+    
+    .container.active .form-box.login-box {
+        display: none;
+        opacity: 0;
+    }
+    
+    .container.active .form-box.register-box {
+        display: flex;
+        opacity: 1;
+        transform: none;
+        animation: fadeIn 0.5s ease-in-out forwards;
+    }
+    
+    .overlay-panel {
+        display: none;
+    }
+    
+    .mobile-toggle {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
